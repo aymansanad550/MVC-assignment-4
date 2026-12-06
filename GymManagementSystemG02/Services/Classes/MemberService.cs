@@ -35,6 +35,11 @@ namespace GymManagementSystemG02.Services.Classes
 
         public async Task<bool> CreateMemberAsync(CreateMemberViewModel model, CancellationToken ct = default)
         {
+            // Business rule: the member must be at least 16 years old
+            var minDateOfBirth = DateOnly.FromDateTime(DateTime.Today.AddYears(-16));
+            if (model.DateOfBirth > minDateOfBirth)
+                return false;
+
             // Business rule: email and phone must be unique
             if (await _memberRepository.IsEmailUsedAsync(model.Email, null, ct) ||
                 await _memberRepository.IsPhoneUsedAsync(model.Phone, null, ct))

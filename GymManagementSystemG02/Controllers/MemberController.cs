@@ -62,7 +62,7 @@ namespace GymManagementSystemG02.Controllers
 
             if (!result)
             {
-                ModelState.AddModelError(string.Empty, "Email or phone is already used by another member");
+                ModelState.AddModelError(string.Empty, "Can't create the member: the email or phone is already used, or the member is under 16 years old");
                 return View(model);
             }
 
